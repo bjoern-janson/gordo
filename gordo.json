@@ -1,6 +1,6 @@
 {
   "id": "gordo",
-  "version": 1,
+  "version": 2,
   "date": "2026-12-23",
   "status": "conceptual_hypotheses",
   "results": [],
@@ -9,7 +9,7 @@
   "origin": {
     "author": "bjoern-janson",
     "source": "Conversation about song lyrics, tacit knowledge and Gordon Ramsay",
-    "attribution": "Founder claims are paraphrased. The AI mapping, distinctions and proposed tests are interpretive extensions."
+    "attribution": "Founder claims are paraphrased. The AI mapping, distinctions and proposed tests are interpretive extensions. The mechanism and tests are assistant proposals prompted by the founder. No experiments have run."
   },
   "founder_claims": [
     {
@@ -58,6 +58,91 @@
       "Diminishing returns to one input do not establish increasing returns to judgment. Another constraint may dominate."
     ]
   },
+  "mechanism": {
+    "status": "proposed",
+    "core": "Judgment can change which options ever get considered. A cook who senses that a sauce lacks brightness may try a few drops of lemon before considering another hour of reduction.",
+    "definition": "Taste is the ability to anticipate which feasible changes are likely to improve an outcome for a given recipient under current constraints.",
+    "loop": [
+      {
+        "step": "observe",
+        "example": "Taste the sauce as it is."
+      },
+      {
+        "step": "evaluate",
+        "example": "Recall the diner's preference for a lighter finish."
+      },
+      {
+        "step": "diagnose",
+        "example": "Suspect that the sauce tastes flat."
+      },
+      {
+        "step": "anticipate",
+        "example": "Predict what adding acid would change and what could go wrong."
+      },
+      {
+        "step": "intervene",
+        "example": "Add a drop of lemon to a spoonful. Keep an untreated spoonful for comparison."
+      },
+      {
+        "step": "reassess",
+        "example": "Compare the samples. Decide whether to adjust the pot, try something else or stop."
+      }
+    ],
+    "feedback": "The cook's comparison can guide the next move. The diner's blind preference can reveal whether the cook optimized for the right person.",
+    "levels": [
+      {
+        "target": "output",
+        "choice": "Which dish should I serve?"
+      },
+      {
+        "target": "search",
+        "choice": "Which change should I try next?"
+      },
+      {
+        "target": "learning_rule",
+        "choice": "Which feedback should change how I judge future dishes?"
+      },
+      {
+        "target": "environment",
+        "choice": "Which practice conditions teach me to cook for unfamiliar diners?"
+      }
+    ],
+    "recursive_condition": "The system uses its current judgment to choose changes to how it judges future options. Repeatedly improving one dish alone does not demonstrate this.",
+    "failure": "A judge can narrow exploration until it sees only options it already favors. Track rejected alternatives and external outcomes to detect blind spots."
+  },
+  "model": {
+    "performance": "P = f(R, C, G, J, E)",
+    "symbols": {
+      "P": "Expected externally scored quality of the delivered result on a specified task distribution",
+      "R": "Resource limits",
+      "C": "Available components",
+      "G": "Generation capability",
+      "J": "Judgment capability",
+      "E": "Execution capability"
+    },
+    "interaction": {
+      "target": "ai_extension",
+      "continuous": "d²P/(dG dJ) > 0 where differentiable, holding R, C and E fixed",
+      "discrete": "[P(G1,J1) - P(G1,J0)] - [P(G0,J1) - P(G0,J0)]",
+      "design": "Choose the higher and lower capability variants on separate calibration tasks. Cross both generators with both selectors at matched cost. Within each generator, replay identical candidate sets to both selectors.",
+      "interpretation": "A positive contrast supports local complementarity. A generation budget sweep changes resources and tests a related question. Neither establishes a universal scaling law or recursive improvement."
+    }
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "claim": "Judgment applied before generation can increase the quality of the best option reached under a fixed budget."
+    },
+    {
+      "id": "H2",
+      "claim": "Choosing how to update judgment can yield larger gains on new tasks than continuing with a fixed update rule."
+    },
+    {
+      "id": "H3",
+      "claim": "Repeated investment in judgment can increase delivered quality faster than equal investment in generation over a specified range."
+    }
+  ],
+  "evaluation": "Predefine the recipient, score, budget range and meaningful effect. Pair task instances across conditions, repeat across seeds and report uncertainty. Keep held-out ratings out of training and model selection. Treat imprecise comparisons as inconclusive.",
   "proposed_checks": [
     {
       "targets": [
@@ -82,6 +167,30 @@
       "method": "At each generation budget, give two selectors the same candidate sets and equal selection budgets. Use independent held-out judgments of delivered quality. Compare the advantage of the stronger selector across generation budgets.",
       "support": "The stronger selector's advantage grows as generation budget rises.",
       "against": "A flat or shrinking advantage weakens the scaling conjecture even if both selectors improve."
+    },
+    {
+      "targets": [
+        "H1"
+      ],
+      "method": "Compare guided proposals with proposals made without the judge's feedback. Match the starting state, proposal count, execution and total cost. Use the same final selector. Independently score every candidate after the run.",
+      "support": "Guidance raises the mean best external score per task. Check separately whether the final choice captures that gain.",
+      "against": "If only the selected score improves, the best observed score may be unchanged even though the options became easier to rank. If the best score falls, guidance may have pruned useful options."
+    },
+    {
+      "targets": [
+        "H2"
+      ],
+      "method": "Compare a frozen judge, a judge trained by a fixed update rule and one that chooses among update rules. Hold generator, task stream and feedback access fixed. Charge rule search to the same compute and memory limits. Evaluate on fresh tasks with an independent scorer.",
+      "support": "The adaptive rule beats both baselines on held-out outcomes across repeated runs.",
+      "against": "Gains vanish against fixed-rule learning or appear only in self-ratings."
+    },
+    {
+      "targets": [
+        "H3"
+      ],
+      "method": "Start from the same system. Spend equal cumulative development budgets improving either judgment alone or generation alone. At predefined checkpoints freeze both variants, match inference costs and compare gains in external quality per unit of development cost on fresh tasks.",
+      "support": "The judgment arm sustains a higher improvement rate across the specified range. Claim compounding only if its own gains per equal increment also grow reproducibly.",
+      "against": "The generation arm keeps pace or wins. A one-time jump followed by a plateau cannot establish compounding."
     }
   ],
   "decision_rule": "Before upgrading the stove, check whether a better dish is already within reach and whether you would recognize it."
