@@ -1,6 +1,6 @@
 {
   "id": "gordo",
-  "version": 4,
+  "version": 5,
   "date": "2026-12-23",
   "status": "conceptual_hypotheses",
   "results": [],
@@ -9,7 +9,7 @@
   "origin": {
     "author": "bjoern-janson",
     "source": "Conversation about song lyrics, tacit knowledge and Gordon Ramsay, and the beginner buying professional equipment",
-    "attribution": "Founder claims are paraphrased. The AI mapping, distinctions and proposed tests are interpretive extensions. The mechanism and tests are assistant proposals prompted by the founder. No experiments have run. C4 records the founder’s observation. H4–H7 and the operator model are proposed extensions."
+    "attribution": "Founder claims are paraphrased. The AI mapping, distinctions and proposed tests are interpretive extensions. The mechanism and tests are assistant proposals prompted by the founder. No experiments have run. C4 records the founder’s observation. H4–H9 and the operator model are proposed extensions."
   },
   "founder_claims": [
     {
@@ -221,6 +221,14 @@
     {
       "id": "H7",
       "claim": "An incorrect explanation can help people develop judgment that transfers after the explanation is removed. A stronger possibility is that it teaches this judgment more efficiently than an accurate explanation."
+    },
+    {
+      "id": "H8",
+      "claim": "A medium introduced to help with a task can draw effort away from it when the medium rewards something else more quickly."
+    },
+    {
+      "id": "H9",
+      "claim": "Frequent, easy-to-interpret feedback tied to the intended outcome can speed the development of judgment that transfers to unfamiliar cases."
     }
   ],
   "evaluation": "Predefine the recipient, score, budget range and meaningful effect. Pair task instances across conditions, repeat across seeds and report uncertainty. Keep held-out ratings out of training and model selection. Treat imprecise comparisons as inconclusive.",
@@ -305,6 +313,22 @@
       "method": "Use a simulated task with known causes. Randomly assign novices to a plausible false explanation, an accurate explanation or practice alone. Match total time, examples, observable cues and outcome feedback. Measure unaided accuracy before training and on fresh cases at fixed checkpoints. Include delayed cases where the false explanation predicts the wrong outcome.",
       "support": "Greater delayed gains than practice alone support a training benefit. The stronger efficiency claim also requires reaching a predefined unaided accuracy sooner than the accurate group with comparable or better retention.",
       "against": "No meaningful advantage over practice alone on delayed conflicting cases counts against transfer. Matching the accurate group leaves the stronger claim unsupported. Skilled practitioners succeeding with shuffled prompts would test current reliance, leaving how they learned unresolved."
+    },
+    {
+      "targets": [
+        "H8"
+      ],
+      "method": "Give teams equal time to solve a problem and explain it creatively. Keep task feedback fixed. Randomize whether reactions to the creative work arrive immediately or after the deadline. Score solutions blind and track voluntary time spent revising explanations.",
+      "support": "Immediate reactions shift effort toward presentation and lower solution quality.",
+      "against": "More creative activity with preserved or improved solutions weakens the displacement account."
+    },
+    {
+      "targets": [
+        "H9"
+      ],
+      "method": "Have listeners predict a curator’s choices between recordings. Cross immediate versus batched verdicts with plain versus coded labels carrying the same information. Match examples and practice time. Test without feedback on new recordings at fixed intervals and after a delay.",
+      "support": "Listeners reach a preset accuracy sooner with immediate, clear feedback and retain the advantage on delayed trials.",
+      "against": "Higher engagement alone offers no support. Precise equal or worse transfer scores challenge the predicted advantage."
     }
   ],
   "decision_rule": "Before upgrading the stove, check whether a better dish is already within reach and whether you would recognize it."
