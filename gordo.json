@@ -1,6 +1,6 @@
 {
   "id": "gordo",
-  "version": 2,
+  "version": 3,
   "date": "2026-12-23",
   "status": "conceptual_hypotheses",
   "results": [],
@@ -8,8 +8,8 @@
   "thesis": "A person can discover, recognize and reproduce a good configuration before they can explain why it works. Once tools and inputs are good enough for a task, the next improvement may depend more on what someone chooses to do with them.",
   "origin": {
     "author": "bjoern-janson",
-    "source": "Conversation about song lyrics, tacit knowledge and Gordon Ramsay",
-    "attribution": "Founder claims are paraphrased. The AI mapping, distinctions and proposed tests are interpretive extensions. The mechanism and tests are assistant proposals prompted by the founder. No experiments have run."
+    "source": "Conversation about song lyrics, tacit knowledge and Gordon Ramsay, and the beginner buying professional equipment",
+    "attribution": "Founder claims are paraphrased. The AI mapping, distinctions and proposed tests are interpretive extensions. The mechanism and tests are assistant proposals prompted by the founder. No experiments have run. C4 records the founder’s observation. H4–H6 and the operator model are proposed extensions."
   },
   "founder_claims": [
     {
@@ -26,6 +26,11 @@
       "id": "C3",
       "claim": "Further refinements to a stove or to raw ingredients can yield progressively smaller improvements in how the food tastes.",
       "limit": "The return depends on the dish, cook, diner and starting equipment. A stove that cannot reach the required heat may still be the main constraint."
+    },
+    {
+      "id": "C4",
+      "claim": "Beginners entering a hobby sometimes assume that buying the best equipment will automatically improve their results.",
+      "limit": "The assumption is the suspected mistake. An early upgrade can be worthwhile if it removes a real constraint, improves feedback or makes practice more enjoyable. Frequency is unknown."
     }
   ],
   "example": {
@@ -126,7 +131,67 @@
       "discrete": "[P(G1,J1) - P(G1,J0)] - [P(G0,J1) - P(G0,J0)]",
       "design": "Choose the higher and lower capability variants on separate calibration tasks. Cross both generators with both selectors at matched cost. Within each generator, replay identical candidate sets to both selectors.",
       "interpretation": "A positive contrast supports local complementarity. A generation budget sweep changes resources and tests a related question. Neither establishes a universal scaling law or recursive improvement."
+    },
+    "operator": {
+      "scope": "Local comparison within one task family. S summarizes the operator's relevant skills, including judgment and execution. Do not count S as an additional independent input to f.",
+      "symbols": {
+        "S": "Skill measured before assignment on a separate reference task",
+        "C_base": "Baseline equipment",
+        "C_upgrade": "Equipment with a specified feature upgrade",
+        "Q": "Expected external score for a given setup and skill level, higher is better"
+      },
+      "upgrade_gain": "D(S) = Q(C_upgrade,S) - Q(C_base,S)",
+      "complementarity": "D(S_high) - D(S_low) > 0",
+      "continuous_analogue": "For a smooth scalar equipment attribute c, ∂²Q/(∂c ∂S) > 0 locally.",
+      "development": "S[t+1] = U(S[t], equipment[t], practice[t], feedback[t]). The equipment affects both today's output and the observations available for learning.",
+      "distinctions": [
+        "C3 asks whether successive equal investments yield smaller gains at fixed skill. H4 asks whether the same upgrade yields different gains across skill levels.",
+        "An assistive feature may benefit beginners most. A tool below the minimum needed to practice can hinder everyone.",
+        "Neither interaction establishes which investment wins per unit cost. Compare equipment and training directly under a common budget."
+      ]
     }
+  },
+  "operator_development": {
+    "question": "Can someone use an upgrade now, and how will practicing with it change what they can do later?",
+    "diagnostics": [
+      {
+        "factor": "availability",
+        "probe": "Can the operator actually access the relevant feature under realistic cost and setup constraints?"
+      },
+      {
+        "factor": "discrimination",
+        "probe": "Before trying either tool, can the operator predict which tasks will benefit? Compare predictions with measured gains on held-out tasks."
+      },
+      {
+        "factor": "utilization",
+        "probe": "When told where the feature helps and given access, can the operator convert it into better results?"
+      },
+      {
+        "factor": "acquisition_order",
+        "probe": "With equal exposure to both tools, does the order of practice change later performance on common equipment?"
+      }
+    ],
+    "objectives": {
+      "performance_now": "Score the delivered result with the chosen equipment today.",
+      "learning_today": "Estimate the pre-to-post change on fresh tasks using a common reference tool immediately after practice.",
+      "performance_later": "After a fixed delay, measure retention on the reference tool and transfer on an unfamiliar tool separately. Also score the intended deployment setup if it differs."
+    },
+    "example": {
+      "type": "illustration",
+      "domain": "music production",
+      "task": "Play a drum pattern to a fixed grid.",
+      "intervention": "Enable automatic timing correction on the same controller.",
+      "immediate": "The exported beat can land on the grid while the player's taps still drift.",
+      "learning": "Hearing only corrected playback may hide drift. Comparing raw and corrected takes may instead teach the player where they rush.",
+      "test": "Save raw timestamps. After practice, score a new pattern with correction off. If the goal was simply to deliver a tight beat today, score the export.",
+      "limit": "Grid accuracy is useful for this task. It cannot stand in for musical taste."
+    },
+    "connection": {
+      "project": "Voyager 2",
+      "shared_question": "How does the tool used during practice change the capability available after a swap?",
+      "scope": "Conceptual link only. No results imported."
+    },
+    "decision_rule": "Name the outcome and time horizon first. Trial the feature on the task that feels constrained. Compare the gain with what the same budget buys in practice or feedback."
   },
   "hypotheses": [
     {
@@ -140,6 +205,18 @@
     {
       "id": "H3",
       "claim": "Repeated investment in judgment can increase delivered quality faster than equal investment in generation over a specified range."
+    },
+    {
+      "id": "H4",
+      "claim": "For a feature that requires skill to exploit, the same upgrade can improve expert performance more than beginner performance."
+    },
+    {
+      "id": "H5",
+      "claim": "A feature that improves the delivered output can slow unaided learning when it hides errors from the operator."
+    },
+    {
+      "id": "H6",
+      "claim": "At equal practice time and equal exposure to each tool, acquisition order can change delayed performance after a tool swap."
     }
   ],
   "evaluation": "Predefine the recipient, score, budget range and meaningful effect. Pair task instances across conditions, repeat across seeds and report uncertainty. Keep held-out ratings out of training and model selection. Treat imprecise comparisons as inconclusive.",
@@ -191,6 +268,31 @@
       "method": "Start from the same system. Spend equal cumulative development budgets improving either judgment alone or generation alone. At predefined checkpoints freeze both variants, match inference costs and compare gains in external quality per unit of development cost on fresh tasks.",
       "support": "The judgment arm sustains a higher improvement rate across the specified range. Claim compounding only if its own gains per equal increment also grow reproducibly.",
       "against": "The generation arm keeps pace or wins. A one-time jump followed by a plateau cannot establish compounding."
+    },
+    {
+      "targets": [
+        "C4",
+        "H4"
+      ],
+      "method": "Recruit beginners and experienced operators. Before trials, record expected gains and purchase choices. Measure baseline skill independently. Randomize tool order within each skill group on matched fresh tasks with equal familiarization. Score outputs blind. Estimate forecast error and the difference in upgrade gains separately.",
+      "support": "For C4, count beginners who predicted a meaningful gain where repeated trials rule it out. For H4, the higher-skill group's measured gain is larger.",
+      "against": "Accurate beginner forecasts weaken the proposed failure mode. Equal or larger beginner gains challenge H4 for this feature. Skill groups alone cannot establish that training caused the difference."
+    },
+    {
+      "targets": [
+        "H5"
+      ],
+      "method": "Randomize practice among raw playback, corrected playback only, and corrected playback with raw comparison. Match practice and listening time. Score exports during practice and raw timing on new patterns before practice, immediately afterward and after a fixed delay.",
+      "support": "Correction improves exports but corrected-only practice yields smaller delayed raw gains than raw practice. Restoring raw feedback reduces that deficit.",
+      "against": "Equal or better delayed raw gains challenge the learning penalty. If raw comparison fails to help, the hidden-error explanation remains unsupported."
+    },
+    {
+      "targets": [
+        "H6"
+      ],
+      "method": "Stratify by baseline skill. Randomly assign baseline then upgraded equipment or the reverse. Match both blocks for time, tasks and feedback policy. After the same delay, test both groups on the same reference tool and an unfamiliar third tool using new tasks and counterbalanced test order.",
+      "support": "A meaningful order effect on the unfamiliar tool supports transfer. Report reference performance separately and allow either sequence to win.",
+      "against": "A precise near-zero transfer contrast rules out a meaningful order effect for this schedule. An advantage confined to the last practiced tool could reflect familiarity."
     }
   ],
   "decision_rule": "Before upgrading the stove, check whether a better dish is already within reach and whether you would recognize it."
