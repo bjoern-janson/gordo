@@ -1,6 +1,6 @@
 {
   "id": "gordo",
-  "version": 3,
+  "version": 4,
   "date": "2026-12-23",
   "status": "conceptual_hypotheses",
   "results": [],
@@ -9,7 +9,7 @@
   "origin": {
     "author": "bjoern-janson",
     "source": "Conversation about song lyrics, tacit knowledge and Gordon Ramsay, and the beginner buying professional equipment",
-    "attribution": "Founder claims are paraphrased. The AI mapping, distinctions and proposed tests are interpretive extensions. The mechanism and tests are assistant proposals prompted by the founder. No experiments have run. C4 records the founder’s observation. H4–H6 and the operator model are proposed extensions."
+    "attribution": "Founder claims are paraphrased. The AI mapping, distinctions and proposed tests are interpretive extensions. The mechanism and tests are assistant proposals prompted by the founder. No experiments have run. C4 records the founder’s observation. H4–H7 and the operator model are proposed extensions."
   },
   "founder_claims": [
     {
@@ -217,6 +217,10 @@
     {
       "id": "H6",
       "claim": "At equal practice time and equal exposure to each tool, acquisition order can change delayed performance after a tool swap."
+    },
+    {
+      "id": "H7",
+      "claim": "An incorrect explanation can help people develop judgment that transfers after the explanation is removed. A stronger possibility is that it teaches this judgment more efficiently than an accurate explanation."
     }
   ],
   "evaluation": "Predefine the recipient, score, budget range and meaningful effect. Pair task instances across conditions, repeat across seeds and report uncertainty. Keep held-out ratings out of training and model selection. Treat imprecise comparisons as inconclusive.",
@@ -293,6 +297,14 @@
       "method": "Stratify by baseline skill. Randomly assign baseline then upgraded equipment or the reverse. Match both blocks for time, tasks and feedback policy. After the same delay, test both groups on the same reference tool and an unfamiliar third tool using new tasks and counterbalanced test order.",
       "support": "A meaningful order effect on the unfamiliar tool supports transfer. Report reference performance separately and allow either sequence to win.",
       "against": "A precise near-zero transfer contrast rules out a meaningful order effect for this schedule. An advantage confined to the last practiced tool could reflect familiarity."
+    },
+    {
+      "targets": [
+        "H7"
+      ],
+      "method": "Use a simulated task with known causes. Randomly assign novices to a plausible false explanation, an accurate explanation or practice alone. Match total time, examples, observable cues and outcome feedback. Measure unaided accuracy before training and on fresh cases at fixed checkpoints. Include delayed cases where the false explanation predicts the wrong outcome.",
+      "support": "Greater delayed gains than practice alone support a training benefit. The stronger efficiency claim also requires reaching a predefined unaided accuracy sooner than the accurate group with comparable or better retention.",
+      "against": "No meaningful advantage over practice alone on delayed conflicting cases counts against transfer. Matching the accurate group leaves the stronger claim unsupported. Skilled practitioners succeeding with shuffled prompts would test current reliance, leaving how they learned unresolved."
     }
   ],
   "decision_rule": "Before upgrading the stove, check whether a better dish is already within reach and whether you would recognize it."
