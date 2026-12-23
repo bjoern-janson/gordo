@@ -1,0 +1,88 @@
+{
+  "id": "gordo",
+  "version": 1,
+  "date": "2026-12-23",
+  "status": "conceptual_hypotheses",
+  "results": [],
+  "question": "When does better judgment about how to combine what we already have improve the outcome more than better components would?",
+  "thesis": "A person can discover, recognize and reproduce a good configuration before they can explain why it works. Once tools and inputs are good enough for a task, the next improvement may depend more on what someone chooses to do with them.",
+  "origin": {
+    "author": "bjoern-janson",
+    "source": "Conversation about song lyrics, tacit knowledge and Gordon Ramsay",
+    "attribution": "Founder claims are paraphrased. The AI mapping, distinctions and proposed tests are interpretive extensions."
+  },
+  "founder_claims": [
+    {
+      "id": "C1",
+      "claim": "People can express insights derived from experience through lyrics, metaphor or other informal language.",
+      "limit": "A lyric can preserve a recognizable pattern even if the explanation attached to it is wrong. Recognition alone cannot establish that the pattern generalizes."
+    },
+    {
+      "id": "C2",
+      "claim": "A skilled cook can produce a dish that tastes right without knowing all the chemistry or biology involved.",
+      "limit": "This leaves room for explicit knowledge to improve technique, teaching and transfer to unfamiliar situations."
+    },
+    {
+      "id": "C3",
+      "claim": "Further refinements to a stove or to raw ingredients can yield progressively smaller improvements in how the food tastes.",
+      "limit": "The return depends on the dish, cook, diner and starting equipment. A stove that cannot reach the required heat may still be the main constraint."
+    }
+  ],
+  "example": {
+    "type": "thought_experiment",
+    "scene": "Give Gordon Ramsay a camping stove and a novice a million-dollar kitchen. Ask both to cook for the same diner.",
+    "point": "The price of the kitchen alone tells you little about who will serve the better meal.",
+    "confound": "The cooks differ in technique, timing and experience as well as judgment. Cross both cooks with both kitchens to separate the effects of cook and equipment."
+  },
+  "ai_extension": {
+    "hypothesis": "As more candidate solutions become feasible, the ability to identify which ones deserve effort may become more valuable. 'Taste is a scaling law' is a conjecture with no established functional form here.",
+    "mapping": {
+      "stove": "compute and infrastructure",
+      "ingredients": "data, knowledge and available components",
+      "chemistry": "mechanistic understanding",
+      "technique": "methods and execution",
+      "palate": "judgment about which combinations to try, revise or serve",
+      "diner": "person whose preferences and constraints define success",
+      "dish": "delivered outcome"
+    },
+    "distinctions": {
+      "generation": "Can the system produce a good option?",
+      "selection": "Can it recognize that option among alternatives?",
+      "execution": "Can it realize the choice reliably?",
+      "explanation": "Can it account for why the choice works?",
+      "transfer": "Does its judgment hold up when the task or audience changes?"
+    },
+    "non_entailments": [
+      "Reliable selection does not establish a correct causal explanation.",
+      "A compelling explanation does not establish reliable selection.",
+      "Diminishing returns to one input do not establish increasing returns to judgment. Another constraint may dominate."
+    ]
+  },
+  "proposed_checks": [
+    {
+      "targets": [
+        "C2"
+      ],
+      "method": "Have participants choose between dishes for a specified diner before explaining their choices. Score predictions against the diner's blind preferences on unseen pairs. Score mechanistic explanations independently.",
+      "support": "Some participants repeatedly predict preferences above chance despite weak mechanistic explanations.",
+      "against": "The apparent advantage disappears on unseen pairs."
+    },
+    {
+      "targets": [
+        "C3"
+      ],
+      "method": "Hold cook, dish and diner fixed. Vary one input across at least three equal spending increments. Randomize tasting order and repeat blind ratings.",
+      "support": "Later increments produce smaller average gains in taste ratings.",
+      "against": "Gains stay constant or grow over the tested range."
+    },
+    {
+      "targets": [
+        "ai_extension"
+      ],
+      "method": "At each generation budget, give two selectors the same candidate sets and equal selection budgets. Use independent held-out judgments of delivered quality. Compare the advantage of the stronger selector across generation budgets.",
+      "support": "The stronger selector's advantage grows as generation budget rises.",
+      "against": "A flat or shrinking advantage weakens the scaling conjecture even if both selectors improve."
+    }
+  ],
+  "decision_rule": "Before upgrading the stove, check whether a better dish is already within reach and whether you would recognize it."
+}
