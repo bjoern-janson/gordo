@@ -1,7 +1,7 @@
 {
   "id": "gordo",
-  "version": 5,
-  "date": "2026-12-23",
+  "version": 6,
+  "date": "2026-12-25",
   "status": "conceptual_hypotheses",
   "results": [],
   "question": "When does better judgment about how to combine what we already have improve the outcome more than better components would?",
@@ -9,7 +9,7 @@
   "origin": {
     "author": "bjoern-janson",
     "source": "Conversation about song lyrics, tacit knowledge and Gordon Ramsay, and the beginner buying professional equipment",
-    "attribution": "Founder claims are paraphrased. The AI mapping, distinctions and proposed tests are interpretive extensions. The mechanism and tests are assistant proposals prompted by the founder. No experiments have run. C4 records the founder’s observation. H4–H9 and the operator model are proposed extensions."
+    "attribution": "Founder claims are paraphrased. The AI mapping, distinctions and proposed tests are interpretive extensions. The mechanism and tests are assistant proposals prompted by the founder. No experiments have run. C4 records the founder’s observation. H4–H9 and the operator model are proposed extensions. C5 records the founder’s harness observation. The runbook example and H10–H11 are untested assistant proposals."
   },
   "founder_claims": [
     {
@@ -31,6 +31,11 @@
       "id": "C4",
       "claim": "Beginners entering a hobby sometimes assume that buying the best equipment will automatically improve their results.",
       "limit": "The assumption is the suspected mistake. An early upgrade can be worthwhile if it removes a real constraint, improves feedback or makes practice more enjoyable. Frequency is unknown."
+    },
+    {
+      "id": "C5",
+      "claim": "Encoding expertise in an agent’s instructions is already part of harness engineering.",
+      "limit": "Changing a runbook changes the harness. A controlled comparison can hold the rest of the harness fixed."
     }
   ],
   "example": {
@@ -61,7 +66,13 @@
       "Reliable selection does not establish a correct causal explanation.",
       "A compelling explanation does not establish reliable selection.",
       "Diminishing returns to one input do not establish increasing returns to judgment. Another constraint may dominate."
-    ]
+    ],
+    "runbook": {
+      "question": "With the same model, tools, retrieval, verification and context budget, which way of expressing expertise yields the best independently verified performance on unfamiliar tasks?",
+      "attention": "What the author treats as obvious, which exceptions they spell out and where they demand a check can convey judgment. Changing those priorities changes the guidance, even if the topic stays the same.",
+      "example": "For a payment retry, “handle errors carefully” leaves the key uncertainty implicit. “The charge may have succeeded before the reply was lost. Check for an existing charge before retrying” identifies a failure mode and a decision. A more authoritative tone alone supplies neither.",
+      "limit": "A better score alone cannot tell us whether the runbook supplied missing knowledge or elicited a capability the model already had."
+    }
   },
   "mechanism": {
     "status": "proposed",
@@ -229,6 +240,14 @@
     {
       "id": "H9",
       "claim": "Frequent, easy-to-interpret feedback tied to the intended outcome can speed the development of judgment that transfers to unfamiliar cases."
+    },
+    {
+      "id": "H10",
+      "claim": "An experienced practitioner’s writing style can improve agent decisions even when the actionable guidance is unchanged."
+    },
+    {
+      "id": "H11",
+      "claim": "A compact example or metaphor can preserve the benefit of a longer explicit procedure at lower input cost."
     }
   ],
   "evaluation": "Predefine the recipient, score, budget range and meaningful effect. Pair task instances across conditions, repeat across seeds and report uncertainty. Keep held-out ratings out of training and model selection. Treat imprecise comparisons as inconclusive.",
@@ -329,6 +348,22 @@
       "method": "Have listeners predict a curator’s choices between recordings. Cross immediate versus batched verdicts with plain versus coded labels carrying the same information. Match examples and practice time. Test without feedback on new recordings at fixed intervals and after a delay.",
       "support": "Listeners reach a preset accuracy sooner with immediate, clear feedback and retain the advantage on delayed trials.",
       "against": "Higher engagement alone offers no support. Precise equal or worse transfer scores challenge the predicted advantage."
+    },
+    {
+      "targets": [
+        "H10"
+      ],
+      "method": "Cross two levels of guidance (generic or expert-selected checks) with two writing styles (plain or senior practitioner). Within each pair, preserve facts, emphasis, order and length. Have reviewers check equivalent instructions and distinguishable styles before testing. Omit author titles. Run all four versions on the same held-out tasks under identical budgets. Score hidden tests and regressions separately from stated confidence.",
+      "support": "The senior style improves verified outcomes within guidance levels. Report any interaction separately if the benefit depends on which checks were supplied.",
+      "against": "If only the checks help, credit the content. Higher confidence or more convincing prose without better outcomes gives no support to a style advantage."
+    },
+    {
+      "targets": [
+        "H11"
+      ],
+      "method": "Encode the same decision rule as a short example, a metaphor, a concise literal instruction and a full procedure. Include a no-guidance baseline. Fix the model, remaining harness and token ceilings. Count actual input, output and tool costs. Include near misses where following the analogy blindly fails.",
+      "support": "A compact form beats no guidance and stays within a preset acceptable loss against an effective full procedure at lower input cost. Claim a special benefit for imagery only if it also beats the concise literal version at matched length.",
+      "against": "Failure on unfamiliar exceptions counts against transfer. If all forms match no guidance, the rule has no demonstrated value here. Report any offsetting increase in retries or tool costs."
     }
   ],
   "decision_rule": "Before upgrading the stove, check whether a better dish is already within reach and whether you would recognize it."
