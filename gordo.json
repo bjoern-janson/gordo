@@ -1,6 +1,6 @@
 {
   "id": "gordo",
-  "version": 8,
+  "version": 9,
   "date": "2026-12-26",
   "status": "conceptual_hypotheses",
   "results": [],
@@ -167,6 +167,17 @@
       "attainable": "B(x) = max over a in A of u(x,a)",
       "delivered": "Y(x) = u(x,S_pick(x,A)). P = mean of Y over tasks and runs.",
       "selection_gap": "L(x) = B(x) - Y(x). The change in mean delivered utility equals the change in mean best observed utility minus the change in mean gap. B covers only sampled candidates."
+    },
+    "parallelism": {
+      "competence": "Rank model variants by solo pass rate on separate calibration tasks at a common compute budget. Freeze the ranking before team evaluation.",
+      "objective": "Let P(m,n,B) be the held-out pass rate for model m with n concurrent agents sharing total compute budget B. Count the lead in n. For each model and budget, choose the smallest tested n within a preregistered margin of the best pass rate, measured in percentage points.",
+      "diagnostics": "Track wall time, compute spent coordinating, duplicate work and failed merges. On tasks with independently scorable proposals, compare candidate coverage and selection gaps. A decline at larger n could also arise from shorter individual search paths.",
+      "motivation": {
+        "source": "Claude Opus 5.6 and Sonnet 5.6 system card, sections 8.12.1–8.12.2, Figure 8.12.1.A",
+        "url": "https://www.systemcards.org/docs/anthropic-claude-opus-5-6-system-card",
+        "reported": "In 18-hour trials, 10 Opus 5.6 agents exceeded 100 Fable 5.2 agents on classification and roughly matched them on optimization. Earlier Fable trials reported similar average scores for 10 agents over 180 hours and 100 over 18 hours.",
+        "limit": "The 18-hour comparison scaled CPU capacity with team size. Equal agent-hours in the earlier trials also do not guarantee equal compute. Neither comparison identifies the fixed-budget optimum."
+      }
     }
   },
   "operator_development": {
@@ -263,6 +274,12 @@
     {
       "id": "H12",
       "claim": "Relevant shared context improves interpretation of a compressed metaphor more than it improves interpretation of an explicit statement of the same idea."
+    },
+    {
+      "id": "H14",
+      "question": "How does the optimal degree of parallelism change with individual agent competence under a fixed total compute budget?",
+      "claim": "Within a task family, stronger individual agents may shift the smallest near-optimal team size downward.",
+      "limit": "Fewer agents needed to meet a fixed quality target can coexist with an unchanged or larger optimal team. Stronger agents may also coordinate more effectively."
     }
   ],
   "evaluation": {
@@ -402,6 +419,15 @@
       "method": "Before testing, collect several authors’ intended meanings and the inferences they leave open. Cross metaphor versus literal wording with relevant versus unrelated prior exchanges of matched length. Exclude prior answers and paraphrases of the target. Hold the model, harness and response budget fixed. In fresh sessions ask for the meaning and one unresolved question. Score blind on held-out examples. Use fresh unpublished items and keep their interpretation keys inaccessible to the model. Exclude the jalapeño example, its paraphrases and all published worked examples from scoring.",
       "support": "Relevant context improves metaphor scores by a prespecified meaningful amount and the gain exceeds the corresponding gain for literal wording. Check for ceiling effects on the literal items.",
       "against": "Comparable gains for both forms suggest a general context benefit. More fluent restatements with no improvement in fidelity or more unsupported claims do not support H12."
+    },
+    {
+      "targets": [
+        "H14"
+      ],
+      "method": "Cross each calibrated model with team sizes 1, 2, 4, 8 and 16 on paired tasks. Fix the harness, tools and acceptance tests. Enforce the same aggregate compute cap per task across cells, charging inference, communication, verification and tool execution at predefined compute rates. Allow solo runs enough time to spend the budget. Report actual usage and latency separately. Stratify by whether subtasks can be solved independently.",
+      "support": "The smallest near-optimal team shifts downward with higher solo competence. Recompute the full size curves and chosen sizes in paired task bootstrap samples to assess uncertainty.",
+      "against": "A stable or rising optimum with adequate precision challenges the predicted decrease. If several shifts remain plausible or all sizes saturate, report the comparison as inconclusive.",
+      "control": "Compare communicating teams with independent workers plus a final selector under the same cap. Include selection cost. This estimates the net benefit of communication under this protocol. A model comparison alone cannot isolate coordination overhead."
     }
   ],
   "decision_rule": "Compare equal-cost gains against the unchanged baseline. Use candidate coverage and selection gaps to decide whether to improve search or ranking. Keep the baseline if neither upgrade demonstrates a worthwhile gain.",
