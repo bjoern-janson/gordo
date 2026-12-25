@@ -1,17 +1,16 @@
 {
   "id": "gordo",
-  "version": 7,
+  "version": 8,
   "date": "2026-12-26",
   "status": "conceptual_hypotheses",
   "results": [],
-  "question": "When does better judgment about how to combine what we already have improve the outcome more than better components would?",
-  "thesis": "A person can discover, recognize and reproduce a good configuration before they can explain why it works. Once tools and inputs are good enough for a task, the next improvement may depend more on what someone chooses to do with them.",
+  "question": "At a given level of component quality, does an equal budget buy more held-out performance through better judgment or better components?",
+  "thesis": "Judgment can improve the distribution of candidates reached during search as well as the choice among them. Once components meet an independently defined task requirement, improving judgment may yield the larger gain.",
   "origin": {
-    "author": "bjoern-janson",
-    "source": "Conversation about song lyrics, tacit knowledge and Gordon Ramsay, and the beginner buying professional equipment",
-    "attribution": "Founder claims are paraphrased. The AI mapping, distinctions and proposed tests are interpretive extensions. The mechanism and tests are assistant proposals prompted by the founder. No experiments have run. C4 records the founder’s observation. H4–H9 and the operator model are proposed extensions. C5 records the founder’s harness observation. The runbook example and H10–H11 are untested assistant proposals. C6 paraphrases bjarki’s philosophical conjecture. The jalapeño example quotes him directly. The proposed mechanism, H12 and its test are assistant interpretations."
+    "source": "Liquid Wood Labs",
+    "scope": "Conceptual claims and proposed experiments. No empirical results."
   },
-  "founder_claims": [
+  "claims": [
     {
       "id": "C1",
       "claim": "People can express insights derived from experience through lyrics, metaphor or other informal language.",
@@ -36,21 +35,16 @@
       "id": "C5",
       "claim": "Encoding expertise in an agent’s instructions is already part of harness engineering.",
       "limit": "Changing a runbook changes the harness. A controlled comparison can hold the rest of the harness fixed."
-    },
-    {
-      "id": "C6",
-      "claim": "Consciousness and subjective experience may depend on how parts of a shared physical reality are configured. Individual subjects could be temporary local arrangements within that larger whole.",
-      "limit": "This leaves open which arrangements feel anything, what makes an experience private and whether the whole has a perspective of its own."
     }
   ],
   "example": {
     "type": "thought_experiment",
     "scene": "Give Gordon Ramsay a camping stove and a novice a million-dollar kitchen. Ask both to cook for the same diner.",
     "point": "The price of the kitchen alone tells you little about who will serve the better meal.",
-    "confound": "The cooks differ in technique, timing and experience as well as judgment. Cross both cooks with both kitchens to separate the effects of cook and equipment."
+    "confound": "Cross the expert and novice as decision makers and executors in each kitchen. Include both self-directed and swapped assignments. Standardize what the caller can observe and communicate, randomize order and score dishes blind. Record deviations from instructions. Communication costs and tacit execution skills can still affect the result."
   },
   "ai_extension": {
-    "hypothesis": "As more candidate solutions become feasible, the ability to identify which ones deserve effort may become more valuable. 'Taste is a scaling law' is a conjecture with no established functional form here.",
+    "hypothesis": "A better selector may yield a larger gain when a stronger generator produces the candidates.",
     "mapping": {
       "stove": "compute and infrastructure",
       "ingredients": "data, knowledge and available components",
@@ -61,6 +55,7 @@
       "dish": "delivered outcome"
     },
     "distinctions": {
+      "direction": "Which regions of the search space receive proposal budget?",
       "generation": "Can the system produce a good option?",
       "selection": "Can it recognize that option among alternatives?",
       "execution": "Can it realize the choice reliably?",
@@ -77,27 +72,11 @@
       "attention": "What the author treats as obvious, which exceptions they spell out and where they demand a check can convey judgment. Changing those priorities changes the guidance, even if the topic stays the same.",
       "example": "For a payment retry, “handle errors carefully” leaves the key uncertainty implicit. “The charge may have succeeded before the reply was lost. Check for an existing charge before retrying” identifies a failure mode and a decision. A more authoritative tone alone supplies neither.",
       "limit": "A better score alone cannot tell us whether the runbook supplied missing knowledge or elicited a capability the model already had."
-    },
-    "jalapeno": {
-      "title": "The Cosmic Soup & Jalapeño Hypothesis",
-      "source": "C6",
-      "question": "If everything belongs to one soup, why do I feel my burn and you feel yours?",
-      "words": [
-        "i think it's one cosmic soup",
-        "because there is enough space between the jalapenos",
-        "maybe it's just components dissolving into the larger soup",
-        "yea consciousness and subjective experience are just configuration questions"
-      ],
-      "interpretation": "Each pepper can keep a distinct heat while sharing the broth. One possible meaning of “space” is how quickly a change spreads within a configuration compared with how quickly it passes between configurations. A burn can reshape my memories and future choices while you learn about it only through my reaction.",
-      "continuity": "Parts can come and go while a local pattern persists. If the pattern dissolves, the broth remains. Whether the individual perspective continues is a separate question.",
-      "machinery": "Two systems might give the same account of a burn. Which causal properties would they have to share for it to feel the same? The conjecture leaves that criterion open.",
-      "connection": "The phrase “enough space between the jalapeños” can point back to a question about private experience for someone who knows the conversation. Another reader might reasonably picture a recipe. Gordo can test how much interpretive work the shared history does.",
-      "boundary": "Different answers from different assistants do not isolate the effect of context. Even a successful interpretation test would tell us nothing directly about whether either assistant has subjective experience."
     }
   },
   "mechanism": {
     "status": "proposed",
-    "core": "Judgment can change which options ever get considered. A cook who senses that a sauce lacks brightness may try a few drops of lemon before considering another hour of reduction.",
+    "core": "A search policy allocates effort before candidates exist. Diagnosing a flat sauce can shift the next trial from further reduction to adding acid.",
     "definition": "Taste is the ability to anticipate which feasible changes are likely to improve an outcome for a given recipient under current constraints.",
     "loop": [
       {
@@ -152,17 +131,16 @@
     "symbols": {
       "P": "Expected externally scored quality of the delivered result on a specified task distribution",
       "R": "Resource limits",
-      "C": "Available components",
+      "C": "Task resources such as tools or input data, excluding the generator and judgment policy in this comparison",
       "G": "Generation capability",
-      "J": "Judgment capability",
+      "J": "Judgment policy with two independently replaceable parts, direction D and selection S_pick",
       "E": "Execution capability"
     },
     "interaction": {
       "target": "ai_extension",
-      "continuous": "d²P/(dG dJ) > 0 where differentiable, holding R, C and E fixed",
-      "discrete": "[P(G1,J1) - P(G1,J0)] - [P(G0,J1) - P(G0,J0)]",
-      "design": "Choose the higher and lower capability variants on separate calibration tasks. Cross both generators with both selectors at matched cost. Within each generator, replay identical candidate sets to both selectors.",
-      "interpretation": "A positive contrast supports local complementarity. A generation budget sweep changes resources and tests a related question. Neither establishes a universal scaling law or recursive improvement."
+      "discrete": "[P(G1,S1) - P(G1,S0)] - [P(G0,S1) - P(G0,S0)]",
+      "design": "S0 and S1 are variants of S_pick. Calibrate variants on separate tasks. Hold direction, components, execution and inference cost fixed. Replay each generator’s exact candidate sets to both selectors.",
+      "interpretation": "A positive contrast supports local generator–selector complementarity on the chosen scale. It cannot identify search effects or rank investments."
     },
     "operator": {
       "scope": "Local comparison within one task family. S summarizes the operator's relevant skills, including judgment and execution. Do not count S as an additional independent input to f.",
@@ -181,6 +159,14 @@
         "An assistive feature may benefit beginners most. A tool below the minimum needed to practice can hinder everyone.",
         "Neither interaction establishes which investment wins per unit cost. Compare equipment and training directly under a common budget."
       ]
+    },
+    "search": {
+      "direction": "At step t, D chooses a search action from the task and observed history. G proposes a candidate conditional on that action and available components.",
+      "selection": "S_pick selects one candidate from the realized set A. E executes it. Independent evaluation applies the same execution protocol to all candidates after search.",
+      "score": "For task x, let u(x,a) be the held-out utility of executing candidate a. Keep evaluator feedback hidden during search.",
+      "attainable": "B(x) = max over a in A of u(x,a)",
+      "delivered": "Y(x) = u(x,S_pick(x,A)). P = mean of Y over tasks and runs.",
+      "selection_gap": "L(x) = B(x) - Y(x). The change in mean delivered utility equals the change in mean best observed utility minus the change in mean gap. B covers only sampled candidates."
     }
   },
   "operator_development": {
@@ -226,6 +212,10 @@
     "decision_rule": "Name the outcome and time horizon first. Trial the feature on the task that feels constrained. Compare the gain with what the same budget buys in practice or feedback."
   },
   "hypotheses": [
+    {
+      "id": "H13",
+      "claim": "At prespecified adequate component levels, improving judgment yields a larger positive gain in held-out utility than an equal-cost component upgrade."
+    },
     {
       "id": "H1",
       "claim": "Judgment applied before generation can increase the quality of the best option reached under a fixed budget."
@@ -275,8 +265,31 @@
       "claim": "Relevant shared context improves interpretation of a compressed metaphor more than it improves interpretation of an explicit statement of the same idea."
     }
   ],
-  "evaluation": "Predefine the recipient, score, budget range and meaningful effect. Pair task instances across conditions, repeat across seeds and report uncertainty. Keep held-out ratings out of training and model selection. Treat imprecise comparisons as inconclusive.",
+  "evaluation": {
+    "primary": "For the ML comparison, use the percentage of held-out tasks passing all frozen acceptance tests. One percentage point means one additional successful delivery per 100 equally weighted tasks. Count invalid outputs and timeouts as failures.",
+    "scale": "For each study preregister the utility unit, why equal differences matter, the task distribution, budget, minimum useful gain and uncertainty procedure. Use the same unit for H4 and interaction contrasts. Report floor and ceiling rates. Label transformed scales as sensitivity analyses and disclose sign reversals.",
+    "design": "Separate calibration, development and held-out tasks. Pair conditions by task and seed, repeat runs and estimate paired intervals clustered by task. Freeze comparisons before evaluation and account for multiple quality levels. Leave imprecise comparisons unresolved."
+  },
   "proposed_checks": [
+    {
+      "targets": [
+        "H13"
+      ],
+      "method": "Choose a component family and several baseline levels. For example, vary retrieval index coverage and define adequacy in advance by reference-document recall at fixed k on a separate calibration set. Include levels on both sides. Freeze the upgrade menu, budget and deployment horizon before observing end-to-end outcomes.",
+      "arms": "At each level compare the unchanged baseline, a judgment upgrade to D and/or S_pick, and a component upgrade such as expanded index coverage. Start from the same checkpoint. Match incremental spending across upgrades, including tuning, labels and inference over the fixed horizon. Hold G, E and the task set fixed. Use disjoint development data to choose each upgrade.",
+      "contrast": "At each level estimate gains gJ and gC over baseline and the paired difference gJ - gC. Report both gains even when the difference is positive.",
+      "support": "At a prespecified adequate level, gJ and gJ - gC both clear their practical margins with uncertainty accounted for. Bound the conclusion to the tested upgrades and level.",
+      "against": "A clear component win at an adequate level challenges H13 there. Ruling out a useful judgment gain also counts against it. A less harmful downgrade earns no recommendation.",
+      "crossover": "Separately test whether components win below adequacy and judgment wins above it. Report any supported reversal as a bracket between tested levels. Judgment winning throughout supports its advantage without a crossover. Never infer the adequacy threshold from the reversal."
+    },
+    {
+      "targets": [
+        "H1"
+      ],
+      "method": "Cross guided and unguided search with both selectors. Fix generator, components, executor, proposal count and compute allowance. Replay each realized set to both selectors without exposing its origin. Score every candidate independently after search. On binary tasks B is one if any candidate passes.",
+      "support": "Guidance increases mean B on held-out tasks. Report Y and L separately for each selector to show how much of the opportunity reaches delivery.",
+      "against": "A gain in Y alone can arise from easier selection. Unchanged B gives no evidence of improved coverage on this metric. Lower B suggests harmful pruning. Check saturation before interpreting a null result."
+    },
     {
       "targets": [
         "C2"
@@ -289,25 +302,17 @@
       "targets": [
         "C3"
       ],
-      "method": "Hold cook, dish and diner fixed. Vary one input across at least three equal spending increments. Randomize tasting order and repeat blind ratings.",
-      "support": "Later increments produce smaller average gains in taste ratings.",
-      "against": "Gains stay constant or grow over the tested range."
+      "method": "Hold cook and dish fixed. At three or more equal spending increments, measure blind preference against the same reference dish with randomized serving order. One percentage point represents one extra win per 100 comparisons. Calibrate the reference separately and predefine saturation criteria.",
+      "support": "Successive gains shrink away from saturation and replicate against a second calibrated reference.",
+      "against": "Stable or increasing gains weaken C3. A plateau near the ceiling or a change of sign across references leaves diminishing returns unresolved."
     },
     {
       "targets": [
         "ai_extension"
       ],
-      "method": "At each generation budget, give two selectors the same candidate sets and equal selection budgets. Use independent held-out judgments of delivered quality. Compare the advantage of the stronger selector across generation budgets.",
+      "method": "S0 and S1 are variants of S_pick. Calibrate variants on separate tasks. Hold direction, components, execution and inference cost fixed. Replay each generator’s exact candidate sets to both selectors. Score the difference in selector gains between generators on the primary scale.",
       "support": "The stronger selector's advantage grows as generation budget rises.",
       "against": "A flat or shrinking advantage weakens the scaling conjecture even if both selectors improve."
-    },
-    {
-      "targets": [
-        "H1"
-      ],
-      "method": "Compare guided proposals with proposals made without the judge's feedback. Match the starting state, proposal count, execution and total cost. Use the same final selector. Independently score every candidate after the run.",
-      "support": "Guidance raises the mean best external score per task. Check separately whether the final choice captures that gain.",
-      "against": "If only the selected score improves, the best observed score may be unchanged even though the options became easier to rank. If the best score falls, guidance may have pruned useful options."
     },
     {
       "targets": [
@@ -394,10 +399,22 @@
       "targets": [
         "H12"
       ],
-      "method": "Before testing, collect several authors’ intended meanings and the inferences they leave open. Cross metaphor versus literal wording with relevant versus unrelated prior exchanges of matched length. Exclude prior answers and paraphrases of the target. Hold the model, harness and response budget fixed. In fresh sessions ask for the meaning and one unresolved question. Score blind on held-out examples. For the peppers, credit recognizing the privacy puzzle and flag invented certainty about a conscious universe.",
+      "method": "Before testing, collect several authors’ intended meanings and the inferences they leave open. Cross metaphor versus literal wording with relevant versus unrelated prior exchanges of matched length. Exclude prior answers and paraphrases of the target. Hold the model, harness and response budget fixed. In fresh sessions ask for the meaning and one unresolved question. Score blind on held-out examples. Use fresh unpublished items and keep their interpretation keys inaccessible to the model. Exclude the jalapeño example, its paraphrases and all published worked examples from scoring.",
       "support": "Relevant context improves metaphor scores by a prespecified meaningful amount and the gain exceeds the corresponding gain for literal wording. Check for ceiling effects on the literal items.",
       "against": "Comparable gains for both forms suggest a general context benefit. More fluent restatements with no improvement in fidelity or more unsupported claims do not support H12."
     }
   ],
-  "decision_rule": "Before upgrading the stove, check whether a better dish is already within reach and whether you would recognize it."
+  "decision_rule": "Compare equal-cost gains against the unchanged baseline. Use candidate coverage and selection gaps to decide whether to improve search or ranking. Keep the baseline if neither upgrade demonstrates a worthwhile gain.",
+  "aside": {
+    "title": "The Jalapeño Hypothesis",
+    "status": "Philosophical conjecture outside the performance model and scored evaluations",
+    "id": "C6",
+    "claim": "Consciousness and subjective experience may depend on how parts of a shared physical reality are configured. Individual subjects could be temporary local arrangements within that larger whole.",
+    "limit": "This leaves open which arrangements feel anything, what makes an experience private and whether the whole has a perspective of its own.",
+    "question": "How could distinct perspectives persist within a shared physical system?",
+    "analogy": "Peppers in a common broth can retain different concentrations of heat. A local disturbance may update memory and behavior within one subsystem long before it affects another.",
+    "mechanism": "Compare the time a perturbation takes to feed back within a subsystem with the time it takes to propagate between subsystems. This distinction can describe local persistence. It supplies no criterion for subjective experience.",
+    "continuity": "As components turn over or coupling changes, a perspective might persist, dim, split, change or dissolve. Continued activity in the larger system leaves individual continuity unresolved.",
+    "substrate": "The substrate constrains which configurations and interactions are physically realizable. Matching verbal reports alone leaves open which causal properties would have to be preserved to reproduce a felt state."
+  }
 }
