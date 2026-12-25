@@ -1,7 +1,7 @@
 {
   "id": "gordo",
-  "version": 6,
-  "date": "2026-12-25",
+  "version": 7,
+  "date": "2026-12-26",
   "status": "conceptual_hypotheses",
   "results": [],
   "question": "When does better judgment about how to combine what we already have improve the outcome more than better components would?",
@@ -9,7 +9,7 @@
   "origin": {
     "author": "bjoern-janson",
     "source": "Conversation about song lyrics, tacit knowledge and Gordon Ramsay, and the beginner buying professional equipment",
-    "attribution": "Founder claims are paraphrased. The AI mapping, distinctions and proposed tests are interpretive extensions. The mechanism and tests are assistant proposals prompted by the founder. No experiments have run. C4 records the founder’s observation. H4–H9 and the operator model are proposed extensions. C5 records the founder’s harness observation. The runbook example and H10–H11 are untested assistant proposals."
+    "attribution": "Founder claims are paraphrased. The AI mapping, distinctions and proposed tests are interpretive extensions. The mechanism and tests are assistant proposals prompted by the founder. No experiments have run. C4 records the founder’s observation. H4–H9 and the operator model are proposed extensions. C5 records the founder’s harness observation. The runbook example and H10–H11 are untested assistant proposals. C6 paraphrases bjarki’s philosophical conjecture. The jalapeño example quotes him directly. The proposed mechanism, H12 and its test are assistant interpretations."
   },
   "founder_claims": [
     {
@@ -36,6 +36,11 @@
       "id": "C5",
       "claim": "Encoding expertise in an agent’s instructions is already part of harness engineering.",
       "limit": "Changing a runbook changes the harness. A controlled comparison can hold the rest of the harness fixed."
+    },
+    {
+      "id": "C6",
+      "claim": "Consciousness and subjective experience may depend on how parts of a shared physical reality are configured. Individual subjects could be temporary local arrangements within that larger whole.",
+      "limit": "This leaves open which arrangements feel anything, what makes an experience private and whether the whole has a perspective of its own."
     }
   ],
   "example": {
@@ -72,6 +77,22 @@
       "attention": "What the author treats as obvious, which exceptions they spell out and where they demand a check can convey judgment. Changing those priorities changes the guidance, even if the topic stays the same.",
       "example": "For a payment retry, “handle errors carefully” leaves the key uncertainty implicit. “The charge may have succeeded before the reply was lost. Check for an existing charge before retrying” identifies a failure mode and a decision. A more authoritative tone alone supplies neither.",
       "limit": "A better score alone cannot tell us whether the runbook supplied missing knowledge or elicited a capability the model already had."
+    },
+    "jalapeno": {
+      "title": "The Cosmic Soup & Jalapeño Hypothesis",
+      "source": "C6",
+      "question": "If everything belongs to one soup, why do I feel my burn and you feel yours?",
+      "words": [
+        "i think it's one cosmic soup",
+        "because there is enough space between the jalapenos",
+        "maybe it's just components dissolving into the larger soup",
+        "yea consciousness and subjective experience are just configuration questions"
+      ],
+      "interpretation": "Each pepper can keep a distinct heat while sharing the broth. One possible meaning of “space” is how quickly a change spreads within a configuration compared with how quickly it passes between configurations. A burn can reshape my memories and future choices while you learn about it only through my reaction.",
+      "continuity": "Parts can come and go while a local pattern persists. If the pattern dissolves, the broth remains. Whether the individual perspective continues is a separate question.",
+      "machinery": "Two systems might give the same account of a burn. Which causal properties would they have to share for it to feel the same? The conjecture leaves that criterion open.",
+      "connection": "The phrase “enough space between the jalapeños” can point back to a question about private experience for someone who knows the conversation. Another reader might reasonably picture a recipe. Gordo can test how much interpretive work the shared history does.",
+      "boundary": "Different answers from different assistants do not isolate the effect of context. Even a successful interpretation test would tell us nothing directly about whether either assistant has subjective experience."
     }
   },
   "mechanism": {
@@ -248,6 +269,10 @@
     {
       "id": "H11",
       "claim": "A compact example or metaphor can preserve the benefit of a longer explicit procedure at lower input cost."
+    },
+    {
+      "id": "H12",
+      "claim": "Relevant shared context improves interpretation of a compressed metaphor more than it improves interpretation of an explicit statement of the same idea."
     }
   ],
   "evaluation": "Predefine the recipient, score, budget range and meaningful effect. Pair task instances across conditions, repeat across seeds and report uncertainty. Keep held-out ratings out of training and model selection. Treat imprecise comparisons as inconclusive.",
@@ -364,6 +389,14 @@
       "method": "Encode the same decision rule as a short example, a metaphor, a concise literal instruction and a full procedure. Include a no-guidance baseline. Fix the model, remaining harness and token ceilings. Count actual input, output and tool costs. Include near misses where following the analogy blindly fails.",
       "support": "A compact form beats no guidance and stays within a preset acceptable loss against an effective full procedure at lower input cost. Claim a special benefit for imagery only if it also beats the concise literal version at matched length.",
       "against": "Failure on unfamiliar exceptions counts against transfer. If all forms match no guidance, the rule has no demonstrated value here. Report any offsetting increase in retries or tool costs."
+    },
+    {
+      "targets": [
+        "H12"
+      ],
+      "method": "Before testing, collect several authors’ intended meanings and the inferences they leave open. Cross metaphor versus literal wording with relevant versus unrelated prior exchanges of matched length. Exclude prior answers and paraphrases of the target. Hold the model, harness and response budget fixed. In fresh sessions ask for the meaning and one unresolved question. Score blind on held-out examples. For the peppers, credit recognizing the privacy puzzle and flag invented certainty about a conscious universe.",
+      "support": "Relevant context improves metaphor scores by a prespecified meaningful amount and the gain exceeds the corresponding gain for literal wording. Check for ceiling effects on the literal items.",
+      "against": "Comparable gains for both forms suggest a general context benefit. More fluent restatements with no improvement in fidelity or more unsupported claims do not support H12."
     }
   ],
   "decision_rule": "Before upgrading the stove, check whether a better dish is already within reach and whether you would recognize it."
